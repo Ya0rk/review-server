@@ -1,0 +1,43 @@
+# Required listener address. init.sh replaces the sample IP with its argument.
+listen = "10.0.0.12:18443"
+
+# Optional management URL. Defaults to the URL derived from listen and TLS.
+# endpoint = "https://10.0.0.12:18443"
+
+# Optional container output logs. If enabled, restrict access and rotate logs.
+# log_dir = "logs"
+
+# Rootless Podman container label. Use a distinct value for each instance
+# sharing the same Podman host.
+instance = "pr-review"
+
+# Image may be a registry digest or a local 64-character Podman image ID.
+image = "docker.io/asterinas/dev@sha256:625a55a6460f22cf2660b249c56c378271e6f92fb9b129773b3bc7a0008d0023"
+
+# Model ID passed to Codex.
+model = "REPLACE_WITH_MODEL"
+
+# Optional HTTP egress proxy for review containers and Git operations.
+# proxy = "http://proxy.internal:3128"
+
+# Maximum concurrent review containers.
+job_limit = 1
+
+# Maximum accepted requests waiting or running.
+queue_limit = 8
+
+# Per-review timeout in seconds.
+timeout_seconds = 3600
+
+[tls]
+cert_file = "server.crt"
+key_file = "server.key"
+
+[repositories]
+# GitHub numeric repository ID = "OWNER/REPO"
+"REPLACE_WITH_NUMERIC_ID" = "OWNER/REPO"
+
+[review_tool]
+directory = "../asterinas/.agents/skills/aster-code-review"
+entrypoint = "aster_code_review.sh"
+guidelines_dir = "../asterinas/book/src/to-contribute/coding-guidelines"

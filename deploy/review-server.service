@@ -1,0 +1,13 @@
+[Unit]
+Description=PR review server
+After=network-online.target
+
+[Service]
+WorkingDirectory=/service/review/review-server
+ExecStart=/service/review/review-server/target/release/review-server serve --config /service/review/review-runtime/server.toml
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=default.target
